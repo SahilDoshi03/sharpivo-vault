@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharpivo AI — Builder Workflows &amp; Automation Vault</title>
+  <meta name="description" content="Free production-ready AI workflows, open-source SaaS alternatives, and automation blueprints. Copy-paste code & 1-click templates by Sharpivo.">
+  <link rel="icon" type="image/png" href="./assets/sharpivo_pfp.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --bg-card: #111827;
+      --bg-card-hover: #162035;
+      --border: #1F2937;
+      --border-accent: #334155;
+      --accent: #A3E635;
+      --accent-glow: rgba(163, 230, 53, 0.18);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --font-heading: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient Background Glow */
+    .bg-glow-top {
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.08) 0%, rgba(11, 15, 25, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    /* Header / Nav */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-pfp {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text span {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-btn {
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    /* Lead Capture Box */
+    .lead-box {
+      background: linear-gradient(180deg, #162035 0%, #0E1524 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 680px;
+      margin: 0 auto 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lead-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .lead-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lead-content p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .lead-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lead-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #0B0F19;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .lead-input:focus {
+      border-color: var(--accent);
+    }
+
+    .lead-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0B0F19;
+      border: none;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lead-btn:hover {
+      background: #bbf447;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    /* Filter & Search Bar */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .pill:hover, .pill.active {
+      background: #1E293B;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Workflow Cards Grid */
+    .vault-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge-cat {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(163, 230, 53, 0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-type {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1E293B;
+      color: #94A3B8;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-savings {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38BDF8;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    /* Code Snippet Box */
+    .snippet-box {
+      background: #080C14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .snippet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #0D121F;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .copy-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #1E293B;
+      border: 1px solid #334155;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0B0F19;
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #0B0F19;
+    }
+
+    pre code {
+      display: block;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #E2E8F0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Table Styling for SaaS Matrix */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #0D121F;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .matrix-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .matrix-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Download Action Buttons */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #1E293B;
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ManyChat Reminder Banner */
+    .dm-hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .hero h2 { font-size: 1.8rem; }
+      .lead-form { flex-direction: column; }
+      .lead-btn { width: 100%; }
+      .card { padding: 20px; }
+      .social-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-top"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/sharpivo_pfp.png" alt="Sharpivo Logo" class="brand-pfp" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>SHARPIVO <span>AI</span></h1>
+        </div>
+      </a>
+      <div class="social-links">
+        <a href="https://youtube.com/@sharpivoai" target="_blank" rel="noopener" class="social-btn">
+          ▶ <span>YouTube</span>
+        </a>
+        <a href="https://instagram.com/sharpivoai" target="_blank" rel="noopener" class="social-btn">
+          📸 <span>Instagram</span>
+        </a>
+        <a href="https://x.com/sharpivoai" target="_blank" rel="noopener" class="social-btn">
+          𝕏 <span>Twitter</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        FREE BUILDER RESOURCE VAULT
+      </div>
+      <h2>Production AI Workflows &amp;<br>Open-Source Alternatives</h2>
+      <p>
+        Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.
+      </p>
+
+      <!-- Email Lead Capture -->
+      <div class="lead-box">
+        <div class="lead-content">
+          <h3>⚡️ The Sharpivo Dispatch</h3>
+          <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
+        </div>
+        <form class="lead-form" onsubmit="handleSubscribe(event)">
+          <input type="email" id="subscriber-email" class="lead-input" placeholder="Enter your work email..." required>
+          <button type="submit" class="lead-btn" id="sub-btn">Get Free Workflows →</button>
+        </form>
+        <div id="sub-message" style="display:none; color: var(--accent); font-size: 0.9rem; font-weight: 600;">
+          ✓ Welcome to the Dispatch! Check your inbox for this week's blueprint.
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls: Search & Category Filter -->
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search workflows (e.g. whisper, cursor, n8n, saas)..." oninput="filterWorkflows()">
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="setCategory('all', this)">All (4)</button>
+        <button class="pill" onclick="setCategory('python', this)">Python Scripts</button>
+        <button class="pill" onclick="setCategory('rules', this)">AI Rules &amp; Prompts</button>
+        <button class="pill" onclick="setCategory('automation', this)">n8n Workflows</button>
+        <button class="pill" onclick="setCategory('saas', this)">SaaS Matrix</button>
+      </div>
+    </div>
+
+    <!-- Workflow Cards Directory -->
+    <div class="vault-grid" id="vaultGrid">
+
+      <!-- Card 1: Whisper Transcriber -->
+      <div class="card" data-category="python" data-keywords="whisper audio transcribe otter descript local ai python speech to text">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="badge-cat">Audio &amp; Speech</span>
+            <span class="badge-type">Standalone Script</span>
+            <span class="badge-savings">Saves $20/mo</span>
+          </div>
+        </div>
+        <h3 class="card-title">1. Zero-Cost Local Whisper Transcriber</h3>
+        <p class="card-desc">
+          Stop paying Otter.ai or Descript $20/month just to transcribe audio files. This 25-line Python script runs OpenAI's Whisper model locally on your laptop with 100% privacy and zero API fees.
+        </p>
+        <div class="snippet-box">
+          <div class="snippet-header">
+            <span>transcribe.py</span>
+            <button class="copy-btn" onclick="copyCode('whisperCode', this)">
+              <span>Copy Script</span>
+            </button>
+          </div>
+          <pre><code id="whisperCode">import sys
+from faster_whisper import WhisperModel
+
+def transcribe_audio(audio_path, model_size="base"):
+    print(f"Transcribing {audio_path} using {model_size} model...")
+    model = WhisperModel(model_size, device="auto", compute_type="auto")
+    segments, info = model.transcribe(audio_path, beam_size=5)
+    
+    output_txt = audio_path.rsplit(".", 1)[0] + "_transcript.txt"
+    with open(output_txt, "w", encoding="utf-8") as f:
+        for segment in segments:
+            line = f"[{segment.start:.2f}s -> {segment.end:.2f}s] {segment.text.strip()}\n"
+            f.write(line)
+            print(line, end="")
+    print(f"\n✓ Saved transcript to {output_txt}")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: pip install faster-whisper && python transcribe.py <audio_file>")
+    else:
+        transcribe_audio(sys.argv[1])</code></pre>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-dim);">
+          ⚡️ <strong>Quick Run:</strong> <code>pip install faster-whisper &amp;&amp; python transcribe.py meeting.mp3</code>
+        </div>
+      </div>
+
+      <!-- Card 2: Senior Cursor Rules -->
+      <div class="card" data-category="rules" data-keywords="cursor cursorrules claude ai prompt developer typescript architecture system design">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="badge-cat">Dev Productivity</span>
+            <span class="badge-type">IDE Config (.cursorrules)</span>
+            <span class="badge-savings">Saves 4 hrs/wk</span>
+          </div>
+        </div>
+        <h3 class="card-title">2. Senior Full-Stack Architect .cursorrules</h3>
+        <p class="card-desc">
+          Tired of AI coding assistants hallucinating packages or writing spaghetti edits? Paste this senior system architect rulebook into your project root to enforce strict typing, error handling, and surgical planning.
+        </p>
+        <div class="snippet-box">
+          <div class="snippet-header">
+            <span>.cursorrules</span>
+            <button class="copy-btn" onclick="copyCode('cursorRules', this)">
+              <span>Copy .cursorrules</span>
+            </button>
+          </div>
+          <pre><code id="cursorRules"># Senior Full-Stack Architect Rules
+
+You are a senior full-stack software engineer and system architect with deep expertise in TypeScript, Python, and clean modular systems.
+
+## Directives:
+1. Plan First: Output a 2-3 sentence architecture plan before modifying code.
+2. Surgical Edits: Never rewrite entire files when a targeted function edit suffices.
+3. Strict Typing: Zero 'any' types. Enforce compile-time safety.
+4. Error Handling: Gracefully handle network retries, edge cases, and API limits.
+5. No Hallucinations: Prefer native standard library or vetted mainstream packages.</code></pre>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-dim);">
+          ⚡️ <strong>Installation:</strong> Save as <code>.cursorrules</code> in your repository root directory.
+        </div>
+      </div>
+
+      <!-- Card 3: Competitor Monitor (n8n) -->
+      <div class="card" data-category="automation" data-keywords="n8n automation scraper competitor price changelog monitor alert telegram slack">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="badge-cat">Automation</span>
+            <span class="badge-type">n8n Blueprint</span>
+            <span class="badge-savings">Saves 3 hrs/wk</span>
+          </div>
+        </div>
+        <h3 class="card-title">3. Competitor Price &amp; Changelog Monitor</h3>
+        <p class="card-desc">
+          Automate your market research. This n8n workflow triggers daily at 8:00 AM, scrapes competitor changelogs or pricing changes, runs them through an LLM executive summarizer, and pings Telegram/Slack.
+        </p>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+          <a href="./assets/competitor_monitor_n8n.json" download="competitor_monitor_n8n.json" class="btn-action">
+            ⬇️ Download n8n Blueprint JSON
+          </a>
+          <button class="btn-action" onclick="copyCode('n8nJsonPre', this)">
+            📋 Copy JSON to Clipboard
+          </button>
+        </div>
+        <div class="snippet-box">
+          <div class="snippet-header">
+            <span>Flow Overview (Schedule → HTTP Request → Code Diff → AI Agent → Alert)</span>
+          </div>
+          <pre style="max-height: 160px; overflow-y: auto;"><code id="n8nJsonPre">{
+  "name": "Sharpivo - Competitor Price & Changelog Monitor",
+  "nodes": [
+    { "name": "Schedule (8 AM Daily)", "type": "n8n-nodes-base.scheduleTrigger" },
+    { "name": "Fetch Changelog", "type": "n8n-nodes-base.httpRequest" },
+    { "name": "Extract Latest Diff", "type": "n8n-nodes-base.code" },
+    { "name": "AI Executive Summary", "type": "@n8n/n8n-nodes-langchain.agent" },
+    { "name": "Telegram/Slack Alert", "type": "n8n-nodes-base.telegram" }
+  ]
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Card 4: Open Source SaaS Matrix -->
+      <div class="card" data-category="saas" data-keywords="saas open source alternatives matrix appflowy nocodb documenso cal.com signoz notion airtable zapier">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="badge-cat">Open-Source Directory</span>
+            <span class="badge-type">Reference Matrix</span>
+            <span class="badge-savings">Saves $150+/mo</span>
+          </div>
+        </div>
+        <h3 class="card-title">4. Open-Source SaaS Replacements Matrix</h3>
+        <p class="card-desc">
+          Self-hostable, production-ready open-source alternatives to popular subscription software. Replace bloated monthly bills with free, self-hosted tools.
+        </p>
+        <div style="overflow-x: auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Proprietary SaaS</th>
+                <th>Typical Cost</th>
+                <th>Open-Source Alternative</th>
+                <th>Repository</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Notion</strong></td>
+                <td>$12–$18 / mo</td>
+                <td><strong>AppFlowy</strong></td>
+                <td><a href="https://github.com/AppFlowy-IO/AppFlowy" target="_blank" rel="noopener" class="repo-link">github.com/AppFlowy-IO/AppFlowy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Zapier / Make</strong></td>
+                <td>$30–$100 / mo</td>
+                <td><strong>n8n</strong></td>
+                <td><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener" class="repo-link">github.com/n8n-io/n8n</a></td>
+              </tr>
+              <tr>
+                <td><strong>Airtable</strong></td>
+                <td>$24–$45 / mo</td>
+                <td><strong>NocoDB</strong></td>
+                <td><a href="https://github.com/nocodb/nocodb" target="_blank" rel="noopener" class="repo-link">github.com/nocodb/nocodb</a></td>
+              </tr>
+              <tr>
+                <td><strong>DocuSign</strong></td>
+                <td>$25–$40 / mo</td>
+                <td><strong>Documenso</strong></td>
+                <td><a href="https://github.com/documenso/documenso" target="_blank" rel="noopener" class="repo-link">github.com/documenso/documenso</a></td>
+              </tr>
+              <tr>
+                <td><strong>Calendly</strong></td>
+                <td>$12–$16 / mo</td>
+                <td><strong>Cal.com</strong></td>
+                <td><a href="https://github.com/calcom/cal.com" target="_blank" rel="noopener" class="repo-link">github.com/calcom/cal.com</a></td>
+              </tr>
+              <tr>
+                <td><strong>Datadog</strong></td>
+                <td>$100–$500+ / mo</td>
+                <td><strong>SigNoz</strong></td>
+                <td><a href="https://github.com/SigNoz/signoz" target="_blank" rel="noopener" class="repo-link">github.com/SigNoz/signoz</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.
+      </div>
+      <div class="dm-hint">
+        💡 Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.
+      </div>
+      <div>
+        &copy; 2026 Sharpivo Studio. All rights reserved. Built for builders.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    let activeCategory = 'all';
+
+    function setCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      filterWorkflows();
+    }
+
+    function filterWorkflows() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('#vaultGrid .card');
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords') || '';
+        const title = card.querySelector('.card-title').innerText.toLowerCase();
+        const desc = card.querySelector('.card-desc').innerText.toLowerCase();
+
+        const matchesCategory = (activeCategory === 'all' || cat === activeCategory);
+        const matchesQuery = !query || title.includes(query) || desc.includes(query) || keywords.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyCode(elementId, btn) {
+      const code = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Copied! ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('subscriber-email').value;
+      if (!email) return;
+
+      // Store in localStorage for demonstration / mock
+      const existing = JSON.parse(localStorage.getItem('sharpivo_subscribers') || '[]');
+      existing.push({ email, date: new Date().toISOString() });
+      localStorage.setItem('sharpivo_subscribers', JSON.stringify(existing));
+
+      document.querySelector('.lead-form').style.display = 'none';
+      document.getElementById('sub-message').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

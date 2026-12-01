@@ -1,0 +1,117 @@
+{
+  "name": "Sharpivo - Competitor Price & Changelog Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger (8 AM Daily)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/openai/openai-python/releases",
+        "options": {}
+      },
+      "id": "fetch-changelog",
+      "name": "Fetch Changelog / Releases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst latest = items[0].json[0];\nreturn [{\n  json: {\n    title: latest.name || latest.tag_name,\n    body: latest.body ? latest.body.slice(0, 500) : 'No release notes',\n    url: latest.html_url,\n    publishedAt: latest.published_at\n  }\n}];"
+      },
+      "id": "parse-diff",
+      "name": "Extract Latest Diff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Summarize this competitor changelog/pricing update in 2 bullet points for a founder: {{$json.title}} - {{$json.body}}"
+      },
+      "id": "ai-summarizer",
+      "name": "AI Executive Summary",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "@sharpivo_alerts",
+        "text": "=⚡️ *Competitor Update Detected*\n\n*Release:* {{$json.title}}\n*Link:* {{$json.url}}\n\n*AI Summary:*\n{{$json.output}}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "telegram-alert",
+      "name": "Send Alert (Telegram/Slack)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1080, 300]
+    }
+  ],
+  "connections": {
+    "schedule-trigger": {
+      "main": [
+        [
+          {
+            "node": "fetch-changelog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fetch-changelog": {
+      "main": [
+        [
+          {
+            "node": "parse-diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse-diff": {
+      "main": [
+        [
+          {
+            "node": "ai-summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ai-summarizer": {
+      "main": [
+        [
+          {
+            "node": "telegram-alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
