@@ -293,6 +293,12 @@
       box-shadow: 0 4px 15px var(--accent-glow);
     }
 
+    .lead-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
     /* Filter & Search Bar */
     .controls {
       display: flex;
@@ -672,13 +678,14 @@
           <h3>⚡️ The Sharpivo Dispatch</h3>
           <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
         </div>
-        <form class="lead-form" onsubmit="handleSubscribe(event)">
-          <input type="email" id="subscriber-email" class="lead-input" placeholder="Enter your work email..." required>
+        <form class="lead-form" action="https://app.kit.com/forms/10267675/subscriptions" method="post" onsubmit="handleSubscribe(event)">
+          <input type="email" id="subscriber-email" name="email_address" class="lead-input" placeholder="Enter your email address..." required>
           <button type="submit" class="lead-btn" id="sub-btn">Get Free Workflows →</button>
         </form>
         <div id="sub-message" style="display:none; color: var(--accent); font-size: 0.9rem; font-weight: 600;">
-          ✓ Welcome to the Dispatch! Check your inbox for this week's blueprint.
+          ✓ Success! Check your inbox to confirm your email and unlock The Sharpivo Dispatch.
         </div>
+        <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
       </div>
     </section>
 
@@ -949,18 +956,48 @@ You are a senior full-stack software engineer and system architect with deep exp
       });
     }
 
-    function handleSubscribe(e) {
+    async function handleSubscribe(e) {
       e.preventDefault();
-      const email = document.getElementById('subscriber-email').value;
+      const form = e.target;
+      const emailInput = document.getElementById('subscriber-email');
+      const btn = document.getElementById('sub-btn');
+      const errBox = document.getElementById('sub-error');
+      const email = emailInput.value.trim();
       if (!email) return;
 
-      // Store in localStorage for demonstration / mock
-      const existing = JSON.parse(localStorage.getItem('sharpivo_subscribers') || '[]');
-      existing.push({ email, date: new Date().toISOString() });
-      localStorage.setItem('sharpivo_subscribers', JSON.stringify(existing));
+      errBox.style.display = 'none';
+      errBox.textContent = '';
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'Subscribing...';
 
-      document.querySelector('.lead-form').style.display = 'none';
-      document.getElementById('sub-message').style.display = 'block';
+      try {
+        const formData = new FormData(form);
+        formData.append('referrer', document.referrer);
+        formData.append('host', document.location.href);
+        formData.append('search', document.location.search);
+
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.status === 'failed') {
+          const msg = (data.errors && data.errors.messages && data.errors.messages[0])
+            || 'Could not subscribe right now. Please double-check your email and try again.';
+          throw new Error(msg);
+        }
+
+        form.style.display = 'none';
+        document.getElementById('sub-message').style.display = 'block';
+      } catch (err) {
+        errBox.textContent = err.message || 'Something went wrong. Please try again.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     }
   </script>
 </body>
