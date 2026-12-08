@@ -590,6 +590,68 @@
       color: var(--accent);
     }
 
+    .btn-primary-drop {
+      background: var(--accent);
+      color: #0B0F19;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary-drop:hover {
+      background: #bef264;
+      color: #0B0F19;
+    }
+
+    .card.featured-drop {
+      border-color: rgba(163, 230, 53, 0.55);
+      box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.2), 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.hash-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.45), 0 16px 40px rgba(163, 230, 53, 0.12);
+    }
+
+    .drops-quicknav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .drops-quicknav-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .drop-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #1E293B;
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .drop-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     /* Footer */
     footer {
       margin-top: auto;
@@ -689,14 +751,21 @@
       </div>
     </section>
 
+    <!-- Video Drops Quick-Jump Index -->
+    <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
+      <span class="drops-quicknav-label">🎬 LATEST VIDEO DROPS:</span>
+      <div id="dropsQuickLinks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+
     <!-- Controls: Search & Category Filter -->
     <div class="controls">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search workflows (e.g. whisper, cursor, n8n, saas)..." oninput="filterWorkflows()">
+        <input type="text" id="searchInput" placeholder="Search tools &amp; videos (e.g. antigravity, gmail, whisper, n8n)..." oninput="filterWorkflows()">
       </div>
       <div class="filter-pills">
-        <button class="pill active" onclick="setCategory('all', this)">All (4)</button>
+        <button class="pill active" id="allPill" onclick="setCategory('all', this)">All</button>
+        <button class="pill" onclick="setCategory('desktop-ai', this)">Desktop AI</button>
         <button class="pill" onclick="setCategory('python', this)">Python Scripts</button>
         <button class="pill" onclick="setCategory('rules', this)">AI Rules &amp; Prompts</button>
         <button class="pill" onclick="setCategory('automation', this)">n8n Workflows</button>
@@ -706,6 +775,8 @@
 
     <!-- Workflow Cards Directory -->
     <div class="vault-grid" id="vaultGrid">
+      <!-- Dynamic Video Drops from data/drops.json are prepended here -->
+      <div id="dynamicDropsAnchor" style="display:contents;"></div>
 
       <!-- Card 1: Whisper Transcriber -->
       <div class="card" data-category="python" data-keywords="whisper audio transcribe otter descript local ai python speech to text">
@@ -913,6 +984,145 @@ You are a senior full-stack software engineer and system architect with deep exp
 
   <!-- Scripts -->
   <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDropCard(drop, isLatest) {
+      const linksHtml = (drop.links || []).map(l => `
+        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn-action ${l.primary ? 'btn-primary-drop' : ''}">
+          ${escapeHtml(l.label)}
+        </a>
+      `).join('');
+
+      const promptsHtml = (drop.prompts || []).map((p, idx) => {
+        const pid = `dropPrompt_${drop.slug}_${idx}`;
+        return `
+          <div class="snippet-box" style="margin-bottom: 12px;">
+            <div class="snippet-header">
+              <span>${escapeHtml(p.title)}</span>
+              <button class="copy-btn" onclick="copyCode('${pid}', this)">
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+            <pre><code id="${pid}">${escapeHtml(p.code)}</code></pre>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card ${isLatest ? 'featured-drop' : ''}" id="${escapeHtml(drop.slug)}" data-category="${escapeHtml(drop.category || 'desktop-ai')}" data-keywords="${escapeHtml(drop.keywords || '')}">
+          <div class="card-header">
+            <div class="card-meta">
+              ${isLatest ? '<span class="badge-cat" style="background:var(--accent);color:#0B0F19;">🔥 Latest Reel</span>' : ''}
+              <span class="badge-cat">${escapeHtml(drop.badgeCat || 'Video Drop')}</span>
+              <span class="badge-type">${escapeHtml(drop.badgeType || ('Video #' + drop.postNumber))}</span>
+              ${drop.badgeSavings ? `<span class="badge-savings">${escapeHtml(drop.badgeSavings)}</span>` : ''}
+            </div>
+            <button class="copy-btn" onclick="copyShareLink('${escapeHtml(drop.slug)}', this)">Copy Direct Link</button>
+          </div>
+          <h3 class="card-title">${escapeHtml(drop.title)}</h3>
+          <p class="card-desc">${escapeHtml(drop.summary)}</p>
+          ${linksHtml ? `<div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">${linksHtml}</div>` : ''}
+          ${promptsHtml}
+          ${drop.quickRun ? `<div style="font-size:0.85rem; color:var(--text-dim);">⚡️ <strong>Quick Setup:</strong> ${escapeHtml(drop.quickRun)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function copyShareLink(slug, btn) {
+      const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Link Copied! ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function highlightHashTarget() {
+      const slug = (window.location.hash || '').replace(/^#/, '').trim();
+      document.querySelectorAll('.card.hash-target').forEach(el => el.classList.remove('hash-target'));
+      if (!slug) return;
+      const target = document.getElementById(slug);
+      if (target && target.classList.contains('card')) {
+        target.classList.add('hash-target');
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+    }
+
+    async function loadDrops() {
+      const fallbackDrops = [
+        {
+          slug: 'antigravity',
+          postNumber: 1,
+          category: 'desktop-ai',
+          badgeCat: 'Desktop AI',
+          badgeType: 'Video #1 Drop',
+          badgeSavings: 'Saves $20–$200/mo',
+          keywords: 'antigravity google claude desktop free app workspace gmail drive docs sheets calendar scheduled tasks voice mode remote control',
+          title: 'Google Antigravity App — Free Claude Desktop Alternative',
+          summary: 'Download the official Antigravity Desktop App ($0/mo Individual tier), drop in any folder, connect Notion/GitHub/Google Workspace in Marketplace, and automate morning email & Monday calendar briefs.',
+          links: [
+            { label: '⬇️ Download Antigravity App (antigravity.google)', url: 'https://antigravity.google/download', primary: true },
+            { label: '💰 View Free $0/mo Individual Tier', url: 'https://antigravity.google/pricing', primary: false }
+          ],
+          prompts: [
+            {
+              title: '1. Connect Google Workspace & Morning Brief (Scheduled Task)',
+              code: 'Go to Customizations → Marketplace → Add Google Docs, Sheets, Drive, Calendar & Gmail.\n\nPrompt to save as a Daily 8:30 AM Automation:\n"Read my unread Gmail from the last 12 hours, group urgent client replies vs newsletters, check today\'s Google Calendar events, and give me a 5-bullet morning brief."'
+            },
+            {
+              title: '2. Messy Folder Organizer + PDF to Google Sheet',
+              code: 'Open your Downloads or Client folder inside Antigravity App and run:\n"Read every PDF invoice in this folder, extract vendor, date, and total amount into a clean summary spreadsheet, and organize the PDFs into subfolders by month."'
+            }
+          ],
+          quickRun: 'Install Antigravity App → Open Customizations → Marketplace → Add Google Workspace & partner tools.'
+        }
+      ];
+
+      let drops = fallbackDrops;
+      try {
+        const res = await fetch('./data/drops.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed) && parsed.length > 0) drops = parsed;
+        }
+      } catch (_) {}
+
+      const anchor = document.getElementById('dynamicDropsAnchor');
+      const quickNav = document.getElementById('dropsQuickNav');
+      const quickLinks = document.getElementById('dropsQuickLinks');
+      if (anchor) {
+        anchor.innerHTML = drops.map((d, idx) => renderDropCard(d, idx === 0)).join('');
+      }
+      if (quickNav && quickLinks && drops.length > 0) {
+        quickLinks.innerHTML = drops.map((d, idx) => `
+          <a href="#${escapeHtml(d.slug)}" class="drop-chip">
+            ${idx === 0 ? '🔥' : '#' + d.postNumber} ${escapeHtml(d.slug.replace(/-/g, ' '))}
+          </a>
+        `).join('');
+        quickNav.style.display = 'flex';
+      }
+
+      const allPill = document.getElementById('allPill');
+      if (allPill) {
+        const total = document.querySelectorAll('#vaultGrid .card').length;
+        allPill.textContent = `All (${total})`;
+      }
+      highlightHashTarget();
+    }
+
+    window.addEventListener('hashchange', highlightHashTarget);
+    document.addEventListener('DOMContentLoaded', loadDrops);
+
     let activeCategory = 'all';
 
     function setCategory(cat, el) {
