@@ -36,5 +36,48 @@
       }
     ],
     "quickRun": "Install Antigravity App → Open Customizations → Marketplace → Add Google Workspace & partner tools."
+  },
+  {
+    "slug": "antigravity-remote",
+    "postNumber": 2,
+    "category": "desktop-ai",
+    "badgeCat": "Remote AI",
+    "badgeType": "Video #2 Drop",
+    "badgeSavings": "$0 Remote Access",
+    "keywords": "antigravity remote control phone mobile pwa push notifications remote agents laptop claude code",
+    "title": "Control Google Antigravity From Your Phone ($0 Setup)",
+    "summary": "Enable Remote Control in Antigravity Desktop Settings, open antigravity.google on mobile, and install it to your Home Screen for push alerts, plan approvals, and live agent prompts on the go.",
+    "links": [
+      {
+        "label": "📱 Open Antigravity Web / Remote Dashboard",
+        "url": "https://antigravity.google",
+        "primary": true
+      },
+      {
+        "label": "📘 Official Remote Control Docs",
+        "url": "https://antigravity.google/docs/remote-control",
+        "primary": false
+      },
+      {
+        "label": "☁️ Remote Agents (Cloud Execution)",
+        "url": "https://antigravity.google/docs/remote-agents",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Desktop Setup (60-Second Checklist)",
+        "code": "1. Open Antigravity Desktop App -> Settings (Cmd+, / Ctrl+,)\n2. Go to Application -> Toggle Enable Remote Control ON\n3. Optional: Set a recognizable Device Name (e.g. home-workstation)\n4. Keep your computer awake & connected to the internet (or run CLI: agy --remote-control)"
+      },
+      {
+        "title": "2. Mobile PWA Setup (iOS / Android)",
+        "code": "1. Open https://antigravity.google in Safari or Chrome on your phone\n2. Sign in with the exact same Google account as your desktop\n3. Select your computer from the Instance Switcher\n4. Tap Share / Menu -> Add to Home Screen for full-screen UI + push notifications"
+      },
+      {
+        "title": "3. Commute Prompt Template (Fire & Review)",
+        "code": "\"Audit the open PR / current repo branch, fix any failing tests, and summarize the diff in 4 bullets for my approval before committing.\""
+      }
+    ],
+    "quickRun": "Desktop Settings -> Application -> Enable Remote Control -> Open antigravity.google on phone -> Add to Home Screen."
   }
 ]
