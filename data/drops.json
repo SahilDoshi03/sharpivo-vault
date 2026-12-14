@@ -5,10 +5,10 @@
     "category": "creative-ai",
     "badgeCat": "Creative AI",
     "badgeType": "Video #3 Drop",
-    "badgeSavings": "$0 (50 Daily Credits)",
-    "keywords": "nano banana 3 google flow image editor layers transparent png hex recolor veo omni flash mcp",
-    "title": "Google Flow + Nano Banana 3 — Free Browser Image & Video Studio",
-    "summary": "Use Google's Dec 2026 Nano Banana 3 inside Google Flow ($0 tier includes 50 daily credits, Interactive Image Editor, 2K upscaling, and short Omni/Veo clips). Image-to-Layers & SVG export unlock on Google AI Plus ($4.99/mo).",
+    "badgeSavings": "$0 vs $20/mo Photoshop",
+    "keywords": "photoshop nano banana 3 google flow image editor layers transparent png hex recolor veo omni flash mcp",
+    "title": "Spend $0 Instead of $20/mo for Photoshop (Google Flow + Nano Banana 3)",
+    "summary": "Use Google's Dec 2026 Nano Banana 3 inside Google Flow ($0 tier includes 50 daily credits, Nano Banana 3 & Pro, Interactive Image Editor, and short Omni/Veo clips). Auto Image-to-Layers unlocks on Google AI Plus ($4.99/mo).",
     "links": [
       {
         "label": "🎨 Open Google Flow (flow.google.com)",
@@ -28,16 +28,16 @@
     ],
     "prompts": [
       {
-        "title": "1. Object Isolation & Scene Edit (Keep Background Untouched)",
-        "code": "Open flow.google.com -> Create -> Select Nano Banana -> Upload your image -> Interactive Image Editor:\n\n\"Select only the [foreground product / subject] and shift it slightly right, change its material color to matte #E5A93C champagne gold with natural soft studio shadows, and keep the background, lighting, and camera angle completely untouched.\""
+        "title": "Prompt 1 — Swap Desk Backdrop & Lighting",
+        "code": "Open flow.google.com -> Create -> Select Nano Banana 3 -> Upload your photo:\n\n\"Replace the cluttered desk background with a dark matte studio surface and dramatic warm golden rim lighting, keeping the matte black tumbler identical.\""
       },
       {
-        "title": "2. Clean Typography & Product Mockup Swap",
-        "code": "\"Replace the headline text on the poster with 'SHARPIVO STUDIO' in bold geometric sans-serif white lettering, match the perspective and ambient reflection on the surface, and keep every surrounding object identical.\""
+        "title": "Prompt 2 — Emboss Branding & Metallic Gold Ring",
+        "code": "\"Wrap a subtle metallic champagne gold (#E5A93C) accent ring near the base and add crisp embossed 'SHARPIVO' lettering vertically along the front of the tumbler, keeping the studio backdrop and lighting untouched.\""
       },
       {
-        "title": "3. Bonus: Automate Flow From Claude / Antigravity (flow-mcp)",
-        "code": "Paste this prompt into Claude Desktop, Claude Code, or Antigravity:\n\"Clone https://github.com/GTAI-1/flow-mcp, install dependencies, build it, and help me run npm run login so you can connect to Google Flow via Chrome MCP.\""
+        "title": "Prompt 3 — Add Water Droplets & Commercial Ad Polish",
+        "code": "\"Add subtle condensation droplets, a soft dark studio floor reflection underneath, and turn this into a sleek commercial product ad shot.\""
       }
     ],
     "quickRun": "Open flow.google.com -> Sign in with Google -> Select Nano Banana -> Generate or open Interactive Image Editor."
