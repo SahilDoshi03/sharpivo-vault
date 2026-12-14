@@ -1,5 +1,48 @@
 [
   {
+    "slug": "flow-nano-banana",
+    "postNumber": 3,
+    "category": "creative-ai",
+    "badgeCat": "Creative AI",
+    "badgeType": "Video #3 Drop",
+    "badgeSavings": "$0 (50 Daily Credits)",
+    "keywords": "nano banana 3 google flow image editor layers transparent png hex recolor veo omni flash mcp",
+    "title": "Google Flow + Nano Banana 3 — Free Browser Image & Video Studio",
+    "summary": "Use Google's Dec 2026 Nano Banana 3 inside Google Flow ($0 tier includes 50 daily credits, Interactive Image Editor, 2K upscaling, and short Omni/Veo clips). Image-to-Layers & SVG export unlock on Google AI Plus ($4.99/mo).",
+    "links": [
+      {
+        "label": "🎨 Open Google Flow (flow.google.com)",
+        "url": "https://flow.google.com",
+        "primary": true
+      },
+      {
+        "label": "📋 View Flow Pricing & Models",
+        "url": "https://labs.google/fx/tools/flow",
+        "primary": false
+      },
+      {
+        "label": "🔌 Developer Bonus: flow-mcp (GitHub)",
+        "url": "https://github.com/GTAI-1/flow-mcp",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Object Isolation & Scene Edit (Keep Background Untouched)",
+        "code": "Open flow.google.com -> Create -> Select Nano Banana -> Upload your image -> Interactive Image Editor:\n\n\"Select only the [foreground product / subject] and shift it slightly right, change its material color to matte #E5A93C champagne gold with natural soft studio shadows, and keep the background, lighting, and camera angle completely untouched.\""
+      },
+      {
+        "title": "2. Clean Typography & Product Mockup Swap",
+        "code": "\"Replace the headline text on the poster with 'SHARPIVO STUDIO' in bold geometric sans-serif white lettering, match the perspective and ambient reflection on the surface, and keep every surrounding object identical.\""
+      },
+      {
+        "title": "3. Bonus: Automate Flow From Claude / Antigravity (flow-mcp)",
+        "code": "Paste this prompt into Claude Desktop, Claude Code, or Antigravity:\n\"Clone https://github.com/GTAI-1/flow-mcp, install dependencies, build it, and help me run npm run login so you can connect to Google Flow via Chrome MCP.\""
+      }
+    ],
+    "quickRun": "Open flow.google.com -> Sign in with Google -> Select Nano Banana -> Generate or open Interactive Image Editor."
+  },
+  {
     "slug": "antigravity-remote",
     "postNumber": 2,
     "category": "desktop-ai",
