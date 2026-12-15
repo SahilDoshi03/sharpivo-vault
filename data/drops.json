@@ -1,5 +1,48 @@
 [
   {
+    "slug": "telegram-drive",
+    "postNumber": 4,
+    "category": "cloud-storage",
+    "badgeCat": "Cloud Storage",
+    "badgeType": "Video #4 Drop",
+    "badgeSavings": "$0 vs $10–$20/mo Cloud",
+    "keywords": "telegram drive free unlimited cloud storage google drive alternative webdav encryption open source windows mac linux android",
+    "title": "Telegram Drive — Free Unlimited Cloud Storage ($0 Forever)",
+    "summary": "Turn your Telegram account (Saved Messages & private channels) into a clean desktop and phone cloud drive across Windows, macOS, Linux, and Android. Upload files or folders, stream HD videos, auto-sync, and lock private folders with local encryption.",
+    "links": [
+      {
+        "label": "⬇️ Download Telegram Drive (telegram-drive.com)",
+        "url": "https://telegram-drive.com",
+        "primary": true
+      },
+      {
+        "label": "🔑 Step 1: Get Free Telegram API Key (my.telegram.org)",
+        "url": "https://my.telegram.org",
+        "primary": false
+      },
+      {
+        "label": "💻 GitHub Repo & All Platform Releases",
+        "url": "https://github.com/caamer20/Telegram-Drive/releases",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. 2-Minute Setup Checklist (Desktop & Android)",
+        "code": "1. Open https://my.telegram.org and sign in with your Telegram phone number\n2. Click 'API development tools' → create an app (any name/short name) → copy your api_id and api_hash\n3. Download & install Telegram Drive from https://telegram-drive.com (Windows, macOS, Linux, or Android APK)\n4. Paste your api_id & api_hash into the app and sign in via QR code or Telegram login code"
+      },
+      {
+        "title": "2. Organizing, Streaming & Private Encryption",
+        "code": "• Saved Messages = Your home root drive\n• Private Channels = Dedicated folders (click '+ Create Folder' in the sidebar)\n• Stream HD videos, preview PDFs/images, and enable Folder Sync or WebDAV (localhost) in Preferences\n• Turn on client-side encryption (TDENC2) before uploading sensitive files so only your local key can unlock them"
+      },
+      {
+        "title": "3. Best Practice for Large Archives",
+        "code": "• Desktop 4.6.0+ handles >2GB files automatically via multi-part splitting (TDMP1)\n• Great for movies, cold media archives, screenshots, and cross-device transfers — always keep an independent backup of irreplaceable personal files."
+      }
+    ],
+    "quickRun": "my.telegram.org → API development tools → copy api_id & api_hash → open Telegram Drive → sign in & upload."
+  },
+  {
     "slug": "flow-nano-banana",
     "postNumber": 3,
     "category": "creative-ai",
