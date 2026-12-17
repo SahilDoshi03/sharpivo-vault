@@ -1,5 +1,53 @@
 [
   {
+    "slug": "local-ai-myth",
+    "postNumber": 6,
+    "category": "local-ai",
+    "badgeCat": "Local AI",
+    "badgeType": "Video #6 Drop",
+    "badgeSavings": "Works on 8–16GB RAM",
+    "keywords": "local ai ollama qwen3 mcp router whisper paddleocr kokoro bge-m3 vram openrouter zdr deepseek",
+    "title": "Offline AI Router Stack — The Only Local Setup That Actually Works",
+    "summary": "Stop forcing one tiny 8B chatbot to replace ChatGPT or Claude (real frontier Q8/FP8 models need 80–700+ GB VRAM). Copy Google & Anthropic's trick offline: use a thin Qwen3 router wired via MCP to specialized single-purpose local tools like Whisper for voice, PaddleOCR for OCR, Kokoro for speech, and BGE-M3 for search.",
+    "links": [
+      {
+        "label": "🦙 Pull Qwen3 Router (ollama.com)",
+        "url": "https://ollama.com/library/qwen3",
+        "primary": true
+      },
+      {
+        "label": "🎙️ whisper.cpp (Offline Voice)",
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "primary": false
+      },
+      {
+        "label": "📄 PaddleOCR-VL (Offline OCR)",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "primary": false
+      },
+      {
+        "label": "🔒 OpenRouter ZDR (Private Cloud Fallback)",
+        "url": "https://openrouter.ai/docs/features/zdr",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Pull Thin Tool-Calling Router (Pick Based on Your RAM)",
+        "code": "# 8–12GB RAM laptops (keep active MCP tools <= 8 per turn)\nollama pull qwen3:8b\n\n# 16GB+ RAM laptops (much stronger multi-step tool chaining)\nollama pull qwen3:14b"
+      },
+      {
+        "title": "2. Modular Offline Specialist Stack (Plug Any Tools via MCP)",
+        "code": "• Voice-to-Text: whisper.cpp or faster-whisper (blazing fast on CPU/Apple Silicon)\n• Document & Table OCR: PaddleOCR-VL or GLM-OCR (turns PDFs/scans into clean Markdown/JSON)\n• Natural Voice Output: Kokoro TTS or Piper (runs cleanly on laptop CPU)\n• Semantic File Search: BAAI/bge-m3 or Qwen3-Embedding-0.6B + SQLite\n• Exact Math / Automation: Local Python & Bash MCP server (never let an 8B model guess math)"
+      },
+      {
+        "title": "3. Real Frontier Speed & Precision VRAM Floor (Why 1-Model Hype Fails)",
+        "code": "• 70B (Q8 / FP16 high precision): 80–140 GB VRAM (exceeds a single RTX 5090 32GB)\n• Qwen3 235B (FP8): 250+ GB VRAM (multi-GPU cluster for 30–80 tok/s)\n• DeepSeek-R1 671B (FP8): 700+ GB VRAM (8× H100/H200 enterprise node)\n• Need heavy coding + privacy without $4,000+ hardware? Route sensitive heavy tasks to a Zero-Data-Retention (ZDR) API."
+      }
+    ],
+    "quickRun": "Install Ollama → pull qwen3:8b or qwen3:14b → connect specialized local MCP tools (e.g. Whisper + PaddleOCR + Python) → keep active tools scoped per task."
+  },
+  {
     "slug": "telegram-drive",
     "postNumber": 4,
     "category": "cloud-storage",
